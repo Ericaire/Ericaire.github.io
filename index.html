@@ -4,14 +4,14 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Suzhe Xu</title>
     <meta name="author" content="Suzhe Xu">
-    <meta name="description" content="Suzhe Xu, visiting research assistant at Peking University's Wangxuan Institute of Computer Technology and AI undergraduate at Huaqiao University. Research in efficient video restoration, multi-view generation, and few-step language generation. Applying for Fall 2027 graduate programs.">
+    <meta name="description" content="Suzhe Xu, visiting research assistant at Peking University's Wangxuan Institute of Computer Technology and AI undergraduate at Huaqiao University. Research in efficient video restoration, multi-view generation, and few-step language generation. Applying to PhD programs for Fall 2027.">
     <link rel="canonical" href="https://ericaire.github.io/">
     <link rel="alternate" hreflang="en" href="https://ericaire.github.io/">
     <link rel="alternate" hreflang="zh-CN" href="https://ericaire.github.io/zh.html">
     <link rel="alternate" hreflang="x-default" href="https://ericaire.github.io/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=d4026a24f23f">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=6533f30310d3">
   </head>
 
   <body>
@@ -42,7 +42,7 @@
                   I study <strong>efficient generative modeling</strong>. My recent work asks how diffusion models can restore video or generate multiple camera views in just a few steps while preserving temporal consistency. I also study training objectives for native few-step language generation.
                 </p>
                 <p>
-                  I am applying for <strong>graduate programs starting Fall&nbsp;2027</strong>.
+                  I am applying to <strong>PhD programs for Fall&nbsp;2027</strong>.
                 </p>
                 <p style="text-align:center">
                   <a href="mailto:ericxu0713@163.com">Email</a> &nbsp;/&nbsp;
@@ -52,7 +52,7 @@
                 </p>
               </td>
               <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="Avatar.png?v=600cb1f09c70"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="Avatar.png?v=600cb1f09c70" class="hoverZoomLink"></a>
+                <a href="avatar-smile.jpg"><img width="800" height="800" alt="Suzhe Xu" src="avatar-smile.jpg" class="hoverZoomLink"></a>
               </td>
             </tr>
           </tbody></table>
@@ -70,47 +70,44 @@
           </tbody></table>
 
           <!-- ============== Research entries ============== -->
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <table class="publications"><tbody>
 
             <!-- ====== InstantViR (CVPR 2026 Highlight) ====== -->
-            <tr onmouseout="instantvir_stop()" onmouseover="instantvir_start()" bgcolor="#ffffd0">
-              <td style="padding:16px;width:25%;vertical-align:top">
-                <div class="vid-swap" id="instantvir_card">
+            <tr id="instantvir" bgcolor="#fffff0">
+              <td class="paper-media">
+                <button type="button" class="vid-swap" id="instantvir_card" aria-pressed="false" aria-label="Show the reconstructed video">
                   <video id="instantvir_before" class="vid-swap-base"
                          src="measurement_014.mp4"
                          autoplay loop muted playsinline preload="auto"></video>
                   <video id="instantvir_after"  class="vid-swap-over"
                          src="reconstructed_014.mp4"
                          autoplay loop muted playsinline preload="auto"></video>
-                </div>
-                <script type="text/javascript">
-                  (function() {
-                    var before = document.getElementById('instantvir_before');
-                    var after  = document.getElementById('instantvir_after');
-
-                    // Keep the two videos time-aligned, even if browsers throttle them.
-                    function syncTime() {
-                      try {
-                        if (Math.abs(before.currentTime - after.currentTime) > 0.05) {
-                          after.currentTime = before.currentTime;
-                        }
-                      } catch (e) {}
+                </button>
+                <script>
+                  (() => {
+                    const card = document.getElementById('instantvir_card');
+                    const before = document.getElementById('instantvir_before');
+                    const after = document.getElementById('instantvir_after');
+                    function sync() {
+                      if (after.readyState && Math.abs(before.currentTime - after.currentTime) > 0.05) {
+                        after.currentTime = before.currentTime;
+                      }
                     }
-                    before.addEventListener('timeupdate', syncTime);
-
-                    window.instantvir_start = function() {
-                      after.style.opacity = "1";
-                      // Snap to the same time the moment hover begins.
-                      try { after.currentTime = before.currentTime; } catch (e) {}
-                    };
-                    window.instantvir_stop = function() {
-                      after.style.opacity = "0";
-                    };
-                    window.instantvir_stop();
+                    before.addEventListener('timeupdate', sync);
+                    card.addEventListener('pointerenter', sync);
+                    card.addEventListener('click', () => {
+                      sync();
+                      const show = card.getAttribute('aria-pressed') !== 'true';
+                      card.setAttribute('aria-pressed', String(show));
+                      card.classList.toggle('show-measurement', !show);
+                    });
+                    card.addEventListener('pointerleave', () => {
+                      card.classList.remove('show-measurement');
+                    });
                   })();
                 </script>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <a href="https://arxiv.org/abs/2511.14208">
                   <span class="papertitle">InstantViR: Real-Time Video Inverse Problem Solver with Distilled Diffusion Prior</span>
                 </a>
@@ -131,23 +128,22 @@
                 <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Bai_InstantViR_Real-Time_Video_Inverse_Problem_Solver_with_Distilled_Diffusion_Prior_CVPR_2026_paper.html">Paper</a> /
                 <a href="https://ai4scientificimaging.org/instantvir">Project</a> /
                 <a href="https://cvpr.thecvf.com/virtual/2026/poster/37756">Presentation</a>
-                <p></p>
                 <p>
                   We distill a video diffusion prior into a causal autoregressive student for <strong>one-step</strong> video inpainting, deblurring, and super-resolution, without external paired clean/degraded training data or iterative test-time optimization. With LeanVAE, InstantViR runs at <strong>over 35 FPS</strong> and achieves up to a <strong>100&times;</strong> speedup over iterative solvers. I co-led method development, implementation, and experiments, and presented the work at CVPR.
                   <br>
-                  <em>(Hover the clip to see measurement &rarr; reconstruction.)</em>
+                  <em>Hover or tap the video to see the reconstruction.</em>
                 </p>
               </td>
             </tr>
 
             <!-- ====== InstantViR++ (submitted to IEEE TMM) ====== -->
-            <tr>
-              <td style="padding:16px;width:25%;vertical-align:top">
+            <tr id="instantvir-plus">
+              <td class="paper-media">
                 <div class="static-card">
-                  <a href="pp-teaser.png?v=20260924" target="_blank" rel="noopener" title="View full-size teaser"><img src="pp-teaser.png?v=20260924" alt="InstantViR++ restoration comparisons and quality-compute trade-off" loading="lazy"></a>
+                  <a href="pp-teaser.png?v=20260924" target="_blank" rel="noopener" title="View full-size teaser"><img src="pp-preview.jpg" width="840" height="506" alt="InstantViR++ restoration comparisons and quality-compute trade-off" loading="lazy"></a>
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <span class="papertitle">InstantViR++: Improved Posterior Distillation for Real-Time Video Inverse Problem Solving</span>
                 <br>
                 <strong>Suzhe Xu</strong>*,
@@ -159,31 +155,35 @@
                 <br>
                 <em>Submitted to IEEE Transactions on Multimedia</em>, 2026<br>
                 <span class="contribution-note">* Equal contribution.</span>
-                <p></p>
                 <p>
                   I study <strong>cross-VAE posterior distillation</strong> and the balance between measurement consistency and generative supervision. Bidirectional latent conversion queries the frozen teacher and returns predictions to student coordinates; a stop-gradient surrogate supplies the student-space update. Controlled comparisons investigate perceptual and temporal behavior, alongside cyclic measurement-consistency weighting.
                 </p>
               </td>
             </tr>
 
-            <!-- ====== DriveForge (submitted to CVPR 2027) ====== -->
+            <!-- ====== DriveForge ====== -->
             <tr id="driveforge">
-              <td style="padding:16px;width:25%;vertical-align:top">
-                <div class="static-card">
-                  <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="View full-size overview"><img src="driveforge-overview.png?v=20261114" alt="DriveForge overview of multi-camera conditioning, DiT architecture, and causal distillation" width="2748" height="1096" loading="lazy"></a>
+              <td class="paper-media">
+                <div class="static-card driveforge-figures">
+                  <a href="driveforge-teaser.jpg" target="_blank" rel="noopener" title="View full-size results"><img src="driveforge-preview.jpg" alt="Five synchronized views of a driving scene at three points in time" width="1000" height="327" loading="lazy"></a>
+                  <a class="method-figure" href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="View full-size method diagram"><img src="driveforge-method-preview.jpg" alt="DriveForge multi-camera conditioning and causal distillation" width="920" height="367" loading="lazy"></a>
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
-                <span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span>
+              <td class="paper-text">
+                <a href="https://linghaictl.github.io/DriveForge/"><span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span></a>
                 <br>
-                Tianle Chen*, Yizao Tang*, Jun-Hao Wang*,
-                <strong>Suzhe Xu</strong>*, Yi-Yang Tian*, Qiyu Dai*,
-                Mengyu Chu, Peng-Shuai Wang, Baoquan Chen,
+                Tianle Chen*, Yizao Tang*, Junhao Wang*,
+                <strong>Suzhe Xu</strong>*, Yiyang Tian*, Qiyu Dai*,
+                Mengyu Chu, Pengshuai Wang, Baoquan Chen,
                 <a href="https://wenzhengchen.github.io/">Wenzheng Chen</a>
                 <br>
-                <em>Submitted to CVPR 2027</em>
+                <em>arXiv preprint, 2026</em>
                 <br>
                 <span class="contribution-note">* Equal contribution.</span>
+                <br>
+                <a href="https://arxiv.org/abs/2612.03708">arXiv</a> /
+                <a href="https://linghaictl.github.io/DriveForge/">Project</a><span class="method-link"> /
+                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">Method</a></span>
                 <p>
                   We developed DriveForge for controllable multi-camera driving video generation. I built its <strong>causal distillation pipeline</strong> to turn a 7B bidirectional model into a four-step autoregressive generator. After chunk-causal fine-tuning and consistency distillation, I used Self-Forcing DMD to train the student to continue from its own predictions, including earlier mistakes. At four sampling steps per block, the final training stage reduced 16-frame FVD from 79.63 to 21.32. The system generates <strong>five synchronized camera streams at 10&nbsp;Hz</strong> at 832&nbsp;&times;&nbsp;480 per view on four NVIDIA A800 GPUs.
                 </p>
@@ -192,12 +192,12 @@
 
             <!-- ====== KAT-Coder-V2 ====== -->
             <tr>
-              <td style="padding:16px;width:25%;vertical-align:top">
+              <td class="paper-media">
                 <div class="static-card static-card-logo">
                   <img src="KATLogo.webp" alt="KAT-Coder-V2 logo">
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <a href="https://arxiv.org/abs/2603.27703">
                   <span class="papertitle">KAT-Coder-V2 Technical Report</span>
                 </a>
@@ -211,7 +211,6 @@
                 <em>Technical Report</em>, Kuaishou Technology, 2026
                 <br>
                 <a href="https://arxiv.org/abs/2603.27703">arXiv</a>
-                <p></p>
                 <p>
                   I contributed to <strong>functionally verified WebCoding data construction</strong> and supervised fine-tuning for coding agents.
                 </p>
@@ -279,7 +278,7 @@
               <td style="padding:0px">
                 <br>
                 <p style="text-align:right;font-size:small;">
-                  Last updated: November 20, 2026. Template courtesy of <a href="https://jonbarron.info/">Jon Barron</a>.
+                  Last updated: December 17, 2026. Template courtesy of <a href="https://jonbarron.info/">Jon Barron</a>.
                 </p>
               </td>
             </tr>

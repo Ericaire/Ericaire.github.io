@@ -214,7 +214,7 @@ span.cvpr-highlight {
   width: 100%;
   max-width: 240px;
   aspect-ratio: 832 / 480; /* matches the source clips */
-  margin: 0 12px 0 auto;   /* gap to the text column on the right */
+  margin: 0 auto;
   background: #000;
   border-radius: 6px;
   overflow: hidden;
@@ -242,7 +242,7 @@ span.cvpr-highlight {
 .static-card {
   width: 100%;
   max-width: 240px;
-  margin: 0 12px 0 auto;
+  margin: 0 auto;
   border-radius: 6px;
   overflow: hidden;
   background: #fff;
@@ -274,7 +274,7 @@ span.cvpr-highlight {
   display: block;
 }
 
-/* ===== Mobile tweaks ===== */
+/* ===== Research and internships ===== */
 .research-updates { padding: 16px; }
 .research-updates h3 { font-size: 16px; margin: 20px 0 8px; }
 .research-updates p { line-height: 1.55; }
@@ -284,12 +284,64 @@ span.cvpr-highlight {
 .honors-list { padding-left: 20px; line-height: 1.55; }
 .honors-list li + li { margin-top: 8px; }
 .period { color: #666; font-size: 13px; font-weight: normal; white-space: nowrap; }
-@media (max-width: 600px) {
-  .profile-row > td { display: block; width: auto !important; max-width: 100% !important; }
-  .profile-row > td:last-child { text-align: center; }
-  .profile-row img { max-width: 180px !important; }
-  .vid-swap,
-  .static-card {
-    max-width: 180px;
-  }
+
+/* Use both columns' content centers, regardless of how many lines the title occupies. */
+.publications {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+.publications td {
+  vertical-align: middle;
+  padding: 15px 16px 15px 10px;
+  line-height: 1.38;
+}
+.publications td.paper-media {
+  width: 27%;
+  padding: 15px 16px;
+  box-sizing: border-box;
+}
+.publications .papertitle {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+  font-size: 15px;
+  line-height: 1.32;
+  margin-bottom: 2px;
+}
+.publications p { line-height: 1.48; margin: 9px 0 0; }
+.contribution-note { color: #515966; font-size: 13px; }
+.publications .static-card { overflow: visible; border-radius: 0; }
+.static-card a { display: block; }
+.driveforge-figures { display: grid; gap: 9px; }
+.publications a:focus-visible, .vid-swap:focus-visible { outline: 2px solid #1772d0; outline-offset: 2px; }
+.method-link { display: none; }
+.profile-row p:not(.name) { line-height: 1.48; }
+.profile-row img { display: block; width: 100%; max-width: 242px; height: auto; border-radius: 50%; margin: auto; }
+.profile-row > td:last-child a { display: block; }
+.vid-swap { display: block; padding: 0; border: 0; cursor: pointer; }
+.vid-swap[aria-pressed="true"] .vid-swap-over { opacity: 1; }
+@media (hover: hover) {
+  .vid-swap:hover:not(.show-measurement) .vid-swap-over { opacity: 1; }
+}
+@media (max-width: 660px) {
+  .page-toolbar { padding: 0 10px; }
+  .profile-row { display: flex; flex-direction: column-reverse; }
+  .profile-row > td { display: block; width: auto !important; max-width: 100% !important; padding: 10px 14px !important; }
+  .profile-row > td:last-child { padding-bottom: 0 !important; }
+  .profile-row img { max-width: 142px; }
+  .profile-row .name { padding: 0; font-size: 27px; }
+  .profile-row p:last-child { margin-bottom: 0; }
+  .publications, .publications tbody, .publications tr, .publications td { display: block; }
+  .publications tr { margin-bottom: 14px; }
+  .publications tr + tr { border-top: 1px solid #e5e9ed; }
+  .publications td.paper-media { width: 100%; padding: 18px 16px 0; }
+  .publications td.paper-text { padding: 14px 16px 12px; line-height: 1.46; }
+  .vid-swap, .static-card { max-width: 350px; }
+  .static-card-logo { min-height: 0; max-width: 195px; padding: 8px 15px; }
+  .driveforge-figures .method-figure { display: none; }
+  .method-link { display: inline; }
+  .research-updates .period { display: block; margin-top: 4px; }
+  .research-updates, .publications, .profile-row { overflow-wrap: anywhere; }
 }

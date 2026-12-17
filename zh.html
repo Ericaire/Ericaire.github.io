@@ -4,14 +4,14 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>徐苏哲 | Suzhe Xu</title>
     <meta name="author" content="Suzhe Xu">
-    <meta name="description" content="徐苏哲，北京大学王选计算机研究所访问科研助理、华侨大学人工智能专业本科生。研究高效视频复原、多视角视频生成和少步语言生成。正在申请 2027 年秋季入学的研究生项目。">
+    <meta name="description" content="徐苏哲，北京大学王选计算机研究所访问科研助理、华侨大学人工智能专业本科生。研究高效视频复原、多视角视频生成和少步语言生成。正在申请 2027 年秋季入学的博士项目。">
     <link rel="canonical" href="https://ericaire.github.io/zh.html">
     <link rel="alternate" hreflang="en" href="https://ericaire.github.io/">
     <link rel="alternate" hreflang="zh-CN" href="https://ericaire.github.io/zh.html">
     <link rel="alternate" hreflang="x-default" href="https://ericaire.github.io/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=d4026a24f23f">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=6533f30310d3">
   </head>
 
   <body>
@@ -41,7 +41,7 @@
                   我研究<strong>高效生成模型</strong>。近期工作关注如何用少量推理步骤完成视频复原或多视角视频生成，同时保持前后帧的一致性。我也研究适用于原生少步语言生成的训练目标。
                 </p>
                 <p>
-                  我正在申请<strong>2027 年秋季入学的研究生项目</strong>。
+                  我正在申请<strong>2027 年秋季入学的博士项目</strong>。
                 </p>
                 <p style="text-align:center">
                   <a href="mailto:ericxu0713@163.com">邮箱</a> &nbsp;/&nbsp;
@@ -51,7 +51,7 @@
                 </p>
               </td>
               <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="Avatar.png?v=600cb1f09c70"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="个人照片" src="Avatar.png?v=600cb1f09c70" class="hoverZoomLink"></a>
+                <a href="avatar-smile.jpg"><img width="800" height="800" alt="徐苏哲" src="avatar-smile.jpg" class="hoverZoomLink"></a>
               </td>
             </tr>
           </tbody></table>
@@ -69,47 +69,44 @@
           </tbody></table>
 
           <!-- ============== Research entries ============== -->
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <table class="publications"><tbody>
 
             <!-- ====== InstantViR (CVPR 2026 Highlight) ====== -->
-            <tr onmouseout="instantvir_stop()" onmouseover="instantvir_start()" bgcolor="#ffffd0">
-              <td style="padding:16px;width:25%;vertical-align:top">
-                <div class="vid-swap" id="instantvir_card">
+            <tr id="instantvir" bgcolor="#fffff0">
+              <td class="paper-media">
+                <button type="button" class="vid-swap" id="instantvir_card" aria-pressed="false" aria-label="显示重建视频">
                   <video id="instantvir_before" class="vid-swap-base"
                          src="measurement_014.mp4"
                          autoplay loop muted playsinline preload="auto"></video>
                   <video id="instantvir_after"  class="vid-swap-over"
                          src="reconstructed_014.mp4"
                          autoplay loop muted playsinline preload="auto"></video>
-                </div>
-                <script type="text/javascript">
-                  (function() {
-                    var before = document.getElementById('instantvir_before');
-                    var after  = document.getElementById('instantvir_after');
-
-                    // Keep the two videos time-aligned, even if browsers throttle them.
-                    function syncTime() {
-                      try {
-                        if (Math.abs(before.currentTime - after.currentTime) > 0.05) {
-                          after.currentTime = before.currentTime;
-                        }
-                      } catch (e) {}
+                </button>
+                <script>
+                  (() => {
+                    const card = document.getElementById('instantvir_card');
+                    const before = document.getElementById('instantvir_before');
+                    const after = document.getElementById('instantvir_after');
+                    function sync() {
+                      if (after.readyState && Math.abs(before.currentTime - after.currentTime) > 0.05) {
+                        after.currentTime = before.currentTime;
+                      }
                     }
-                    before.addEventListener('timeupdate', syncTime);
-
-                    window.instantvir_start = function() {
-                      after.style.opacity = "1";
-                      // Snap to the same time the moment hover begins.
-                      try { after.currentTime = before.currentTime; } catch (e) {}
-                    };
-                    window.instantvir_stop = function() {
-                      after.style.opacity = "0";
-                    };
-                    window.instantvir_stop();
+                    before.addEventListener('timeupdate', sync);
+                    card.addEventListener('pointerenter', sync);
+                    card.addEventListener('click', () => {
+                      sync();
+                      const show = card.getAttribute('aria-pressed') !== 'true';
+                      card.setAttribute('aria-pressed', String(show));
+                      card.classList.toggle('show-measurement', !show);
+                    });
+                    card.addEventListener('pointerleave', () => {
+                      card.classList.remove('show-measurement');
+                    });
                   })();
                 </script>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <a href="https://arxiv.org/abs/2511.14208">
                   <span class="papertitle">InstantViR: Real-Time Video Inverse Problem Solver with Distilled Diffusion Prior</span>
                 </a>
@@ -130,23 +127,22 @@
                 <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Bai_InstantViR_Real-Time_Video_Inverse_Problem_Solver_with_Distilled_Diffusion_Prior_CVPR_2026_paper.html">论文</a> /
                 <a href="https://ai4scientificimaging.org/instantvir">项目主页</a> /
                 <a href="https://cvpr.thecvf.com/virtual/2026/poster/37756">会议报告</a>
-                <p></p>
                 <p>
                   我们将视频扩散先验蒸馏为因果自回归学生模型，用<strong>单步</strong>推理完成视频补全、去模糊与超分辨率，无需外部成对的干净与退化训练视频，也无需在测试时迭代优化。结合 LeanVAE，InstantViR 的处理速度<strong>超过 35 FPS</strong>，相较迭代式求解器最高加速 <strong>100 倍</strong>。我共同负责方法设计、实现与实验，并在 CVPR 会议上报告了这项工作。
                   <br>
-                  <em>（将鼠标移至视频上，可对比退化观测与重建结果。）</em>
+                  <em>将鼠标移到视频上或轻触视频，即可查看重建结果。</em>
                 </p>
               </td>
             </tr>
 
             <!-- ====== InstantViR++ (submitted to IEEE TMM) ====== -->
-            <tr>
-              <td style="padding:16px;width:25%;vertical-align:top">
+            <tr id="instantvir-plus">
+              <td class="paper-media">
                 <div class="static-card">
-                  <a href="pp-teaser.png?v=20260924" target="_blank" rel="noopener" title="查看大图"><img src="pp-teaser.png?v=20260924" alt="InstantViR++ 修复结果与质量—计算成本对比" loading="lazy"></a>
+                  <a href="pp-teaser.png?v=20260924" target="_blank" rel="noopener" title="查看大图"><img src="pp-preview.jpg" width="840" height="506" alt="InstantViR++ 修复结果与质量—计算成本对比" loading="lazy"></a>
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <span class="papertitle">InstantViR++: Improved Posterior Distillation for Real-Time Video Inverse Problem Solving</span>
                 <br>
                 <strong>Suzhe Xu</strong>*,
@@ -158,31 +154,35 @@
                 <br>
                 <em>已投稿至 IEEE Transactions on Multimedia</em>，2026<br>
                 <span class="contribution-note">* 同等贡献。</span>
-                <p></p>
                 <p>
                   我研究<strong>跨 VAE 后验蒸馏</strong>，以及测量一致性与生成监督之间的平衡。通过双向隐变量转换查询冻结的教师模型，并将预测映射回学生坐标；利用停止梯度的替代形式，提供学生隐空间中的更新信号。我结合循环测量一致性加权，通过受控对照研究感知质量与时序表现。
                 </p>
               </td>
             </tr>
 
-            <!-- ====== DriveForge (submitted to CVPR 2027) ====== -->
+            <!-- ====== DriveForge ====== -->
             <tr id="driveforge">
-              <td style="padding:16px;width:25%;vertical-align:top">
-                <div class="static-card">
-                  <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="查看高清框架总览图"><img src="driveforge-overview.png?v=20261114" alt="DriveForge 框架总览，包含多相机条件、DiT 架构与因果蒸馏" width="2748" height="1096" loading="lazy"></a>
+              <td class="paper-media">
+                <div class="static-card driveforge-figures">
+                  <a href="driveforge-teaser.jpg" target="_blank" rel="noopener" title="查看高清生成结果"><img src="driveforge-preview.jpg" alt="驾驶场景在三个时刻的五路同步生成画面" width="1000" height="327" loading="lazy"></a>
+                  <a class="method-figure" href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="查看高清方法图"><img src="driveforge-method-preview.jpg" alt="DriveForge 多相机条件控制与因果蒸馏流程" width="920" height="367" loading="lazy"></a>
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
-                <span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span>
+              <td class="paper-text">
+                <a href="https://linghaictl.github.io/DriveForge/"><span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span></a>
                 <br>
-                Tianle Chen*, Yizao Tang*, Jun-Hao Wang*,
-                <strong>Suzhe Xu</strong>*, Yi-Yang Tian*, Qiyu Dai*,
-                Mengyu Chu, Peng-Shuai Wang, Baoquan Chen,
+                Tianle Chen*, Yizao Tang*, Junhao Wang*,
+                <strong>Suzhe Xu</strong>*, Yiyang Tian*, Qiyu Dai*,
+                Mengyu Chu, Pengshuai Wang, Baoquan Chen,
                 <a href="https://wenzhengchen.github.io/">Wenzheng Chen</a>
                 <br>
-                <em>已投稿至 CVPR 2027</em>
+                <em>arXiv 预印本，2026</em>
                 <br>
                 <span class="contribution-note">* 同等贡献。</span>
+                <br>
+                <a href="https://arxiv.org/abs/2612.03708">arXiv</a> /
+                <a href="https://linghaictl.github.io/DriveForge/">项目主页</a><span class="method-link"> /
+                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">方法图</a></span>
                 <p>
                   DriveForge 用于可控的多相机驾驶视频生成。我负责<strong>因果蒸馏流程</strong>，将 7B 双向模型转化为四步自回归生成器。经过分块因果微调和一致性蒸馏后，我用 Self-Forcing DMD 训练学生模型，让它在先前预测出现误差时也能继续生成下一段。在每段均采样四步的条件下，最终训练阶段将 16 帧 FVD 从 79.63 降至 21.32。系统在四张 NVIDIA A800 GPU 上以每视角 832&nbsp;&times;&nbsp;480 的分辨率，同步生成<strong>五路 10&nbsp;Hz 驾驶视频</strong>。
                 </p>
@@ -191,12 +191,12 @@
 
             <!-- ====== KAT-Coder-V2 ====== -->
             <tr>
-              <td style="padding:16px;width:25%;vertical-align:top">
+              <td class="paper-media">
                 <div class="static-card static-card-logo">
                   <img src="KATLogo.webp" alt="KAT-Coder-V2 标志">
                 </div>
               </td>
-              <td style="padding:8px;width:75%;vertical-align:top">
+              <td class="paper-text">
                 <a href="https://arxiv.org/abs/2603.27703">
                   <span class="papertitle">KAT-Coder-V2 Technical Report</span>
                 </a>
@@ -210,7 +210,6 @@
                 <em>技术报告</em>，快手，2026
                 <br>
                 <a href="https://arxiv.org/abs/2603.27703">arXiv</a>
-                <p></p>
                 <p>
                   我参与了<strong>经过功能验证的 WebCoding 数据构建</strong>，以及面向代码智能体的监督微调。
                 </p>
@@ -278,7 +277,7 @@
               <td style="padding:0px">
                 <br>
                 <p style="text-align:right;font-size:small;">
-                  最近更新于 2026 年 11 月 20 日。页面模板基于 <a href="https://jonbarron.info/">Jon Barron</a> 的主页。
+                  最近更新于 2026 年 12 月 17 日。页面模板基于 <a href="https://jonbarron.info/">Jon Barron</a> 的主页。
                 </p>
               </td>
             </tr>
