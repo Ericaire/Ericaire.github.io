@@ -11,7 +11,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ericaire.github.io/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=47782cee636e">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=c757988b4dc3">
+    <script defer src="driveforge.js?v=8f8232e5b812"></script>
   </head>
 
   <body>
@@ -160,10 +161,17 @@
             <!-- ====== DriveForge ====== -->
             <tr id="driveforge">
               <td class="paper-media">
-                <div class="static-card driveforge-figures">
-                  <a href="driveforge-teaser.jpg" target="_blank" rel="noopener" title="查看高清生成结果"><img src="driveforge-preview.jpg" alt="驾驶场景在三个时刻的五路同步生成画面" width="1000" height="327" loading="lazy"></a>
-                  <a class="method-figure" href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="查看高清方法图"><img src="driveforge-method-preview.jpg" alt="DriveForge 多相机条件控制与因果蒸馏流程" width="920" height="367" loading="lazy"></a>
-                </div>
+                <figure class="driveforge-demo">
+                  <video src="driveforge-pav-realtime.mp4" poster="driveforge-pav-realtime.jpg"
+                         width="416" height="302" controls muted loop playsinline preload="none"
+                         aria-label="DriveForge PAV Real-Time，上方为前视角，下方为同步的四路侧方与后方视角">
+                    <a href="driveforge-pav-realtime.mp4">观看 PAV Real-Time 演示</a>
+                  </video>
+                  <figcaption>
+                    <button type="button" hidden data-play="播放 DriveForge 演示" data-pause="暂停 DriveForge 演示"></button>
+                    5 路视角 · 4 步采样 · 10 Hz
+                  </figcaption>
+                </figure>
               </td>
               <td class="paper-text">
                 <a href="https://linghaictl.github.io/DriveForge/"><span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span></a>
@@ -178,8 +186,8 @@
                 <span class="contribution-note">* 同等贡献。</span>
                 <br>
                 <a href="https://arxiv.org/abs/2612.03708">arXiv</a> /
-                <a href="https://linghaictl.github.io/DriveForge/">项目主页</a><span class="method-link"> /
-                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">方法图</a></span>
+                <a href="https://linghaictl.github.io/DriveForge/">项目主页</a> /
+                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">方法图</a>
                 <p>
                   DriveForge 用于可控的多相机驾驶视频生成。我负责<strong>因果蒸馏流程</strong>，将 7B 双向模型转化为四步自回归生成器。经过分块因果微调和一致性蒸馏后，我用 Self-Forcing DMD 训练学生模型，让它在先前预测出现误差时也能继续生成下一段。在每段均采样四步的条件下，最终训练阶段将 16 帧 FVD 从 79.63 降至 21.32。系统在四张 NVIDIA A800 GPU 上以每视角 832&nbsp;&times;&nbsp;480 的分辨率，同步生成<strong>五路 10&nbsp;Hz 驾驶视频</strong>。
                 </p>
@@ -274,7 +282,7 @@
               <td style="padding:0px">
                 <br>
                 <p style="text-align:right;font-size:small;">
-                  最近更新于 2026 年 12 月 17 日。页面模板基于 <a href="https://jonbarron.info/">Jon Barron</a> 的主页。
+                  最近更新于 2026 年 12 月 19 日。页面模板基于 <a href="https://jonbarron.info/">Jon Barron</a> 的主页。
                 </p>
               </td>
             </tr>

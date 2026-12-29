@@ -11,7 +11,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ericaire.github.io/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=47782cee636e">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=c757988b4dc3">
+    <script defer src="driveforge.js?v=8f8232e5b812"></script>
   </head>
 
   <body>
@@ -158,10 +159,17 @@
             <!-- ====== DriveForge ====== -->
             <tr id="driveforge">
               <td class="paper-media">
-                <div class="static-card driveforge-figures">
-                  <a href="driveforge-teaser.jpg" target="_blank" rel="noopener" title="View full-size results"><img src="driveforge-preview.jpg" alt="Five synchronized views of a driving scene at three points in time" width="1000" height="327" loading="lazy"></a>
-                  <a class="method-figure" href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener" title="View full-size method diagram"><img src="driveforge-method-preview.jpg" alt="DriveForge multi-camera conditioning and causal distillation" width="920" height="367" loading="lazy"></a>
-                </div>
+                <figure class="driveforge-demo">
+                  <video src="driveforge-pav-realtime.mp4" poster="driveforge-pav-realtime.jpg"
+                         width="416" height="302" controls muted loop playsinline preload="none"
+                         aria-label="DriveForge PAV Real-Time: front view above four synchronized side and rear views">
+                    <a href="driveforge-pav-realtime.mp4">Watch the PAV Real-Time demo</a>
+                  </video>
+                  <figcaption>
+                    <button type="button" hidden data-play="Play DriveForge demo" data-pause="Pause DriveForge demo"></button>
+                    5 views · 4 steps · 10 Hz
+                  </figcaption>
+                </figure>
               </td>
               <td class="paper-text">
                 <a href="https://linghaictl.github.io/DriveForge/"><span class="papertitle">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</span></a>
@@ -176,8 +184,8 @@
                 <span class="contribution-note">* Equal contribution.</span>
                 <br>
                 <a href="https://arxiv.org/abs/2612.03708">arXiv</a> /
-                <a href="https://linghaictl.github.io/DriveForge/">Project</a><span class="method-link"> /
-                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">Method</a></span>
+                <a href="https://linghaictl.github.io/DriveForge/">Project</a> /
+                <a href="driveforge-overview.png?v=20261114" target="_blank" rel="noopener">Method</a>
                 <p>
                   We developed DriveForge for controllable multi-camera driving video generation. I built its <strong>causal distillation pipeline</strong> to turn a 7B bidirectional model into a four-step autoregressive generator. After chunk-causal fine-tuning and consistency distillation, I used Self-Forcing DMD to train the student to continue from its own predictions, including earlier mistakes. At four sampling steps per block, the final training stage reduced 16-frame FVD from 79.63 to 21.32. The system generates <strong>five synchronized camera streams at 10&nbsp;Hz</strong> at 832&nbsp;&times;&nbsp;480 per view on four NVIDIA A800 GPUs.
                 </p>
@@ -272,7 +280,7 @@
               <td style="padding:0px">
                 <br>
                 <p style="text-align:right;font-size:small;">
-                  Last updated: December 17, 2026. Template courtesy of <a href="https://jonbarron.info/">Jon Barron</a>.
+                  Last updated: December 19, 2026. Template courtesy of <a href="https://jonbarron.info/">Jon Barron</a>.
                 </p>
               </td>
             </tr>
